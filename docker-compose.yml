@@ -33,7 +33,7 @@ services:
       POSTGRES_PASSWORD: roadmap_pw_change_me
       POSTGRES_DB: roadmap
     volumes:
-      # Данные БД. На Kubena замени на bind к диску:
+      # Данные БД. Раньше я создавал named volume pgdata. Потом заменил на bind к диску:
       - /mnt/k8s-storage/pgdata:/var/lib/postgresql/data
       # - pgdata:/var/lib/postgresql/data
     restart: unless-stopped

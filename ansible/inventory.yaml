@@ -1,8 +1,9 @@
 all:
   children:
-    kubena:
+    kubena: # группа
       hosts:
-        kubena:
+        kubena-server:
           ansible_host: 192.168.88.138
           ansible_user: user
           ansible_ssh_private_key_file: /home/user/.ssh/id_ed25519
+          ansible_python_interpreter: /usr/bin/python3 # чтобы убрать варнинг о том, что питоновский интерпретатор ямла может измениться, указываем его явно
