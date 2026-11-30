@@ -1,0 +1,30 @@
+---
+# Главный playbook: приводит Kubena к описанному состоянию.
+# Запуск: ansible-playbook site.yml -K
+- name: Base setup (пакеты)
+  hosts: kubena
+  become: true
+  tasks:
+    - name: Обновить индекс пакетов (аналог apt update)
+      ansible.builtin.apt:
+        update_cache: true
+        # Кэш индекса считается свежим 1 час: повторный прогон не дёргает сеть.
+        cache_valid_time: 3600
+
+    - name: Обновить установленные пакеты (аналог apt upgrade)
+      ansible.builtin.apt:
+        upgrade: safe
+        # Не спрашивать про изменённые конфиги: оставляем локальные версии.
+        dpkg_options: "force-confdef,force-confold"
+
+    - name: Базовые утилиты
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - git
+          - htop
+          - jq
+          - unzip
+          - vim
+        state: present
